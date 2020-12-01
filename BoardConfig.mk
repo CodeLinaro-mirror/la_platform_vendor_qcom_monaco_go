@@ -72,11 +72,11 @@ ifneq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
     ifeq ($(ENABLE_AB), true)
         TARGET_NO_RECOVERY := true
         BOARD_USES_RECOVERY_AS_BOOT := true
-        TARGET_RECOVERY_FSTAB := device/qcom/bengal_32go/recovery_AB_variant.fstab
+        TARGET_RECOVERY_FSTAB := device/qcom/monaco_go/recovery_AB_variant.fstab
         BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
     else
         BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x04000000
-        TARGET_RECOVERY_FSTAB := device/qcom/bengal_32go/recovery_non-AB_variant.fstab
+        TARGET_RECOVERY_FSTAB := device/qcom/monaco_go/recovery_non-AB_variant.fstab
         ifeq ($(BOARD_KERNEL_SEPARATED_DTBO),true)
             # Enable DTBO for recovery image
             BOARD_INCLUDE_RECOVERY_DTBO := true
@@ -86,10 +86,10 @@ else
 # Define the Dynamic Partition sizes and groups.
     ifeq ($(ENABLE_AB), true)
         BOARD_SUPER_PARTITION_SIZE := 12884901888
-        TARGET_RECOVERY_FSTAB := device/qcom/bengal_32go/recovery_AB_dynamic_partition.fstab
+        TARGET_RECOVERY_FSTAB := device/qcom/monaco_go/recovery_AB_dynamic_partition.fstab
     else
         BOARD_SUPER_PARTITION_SIZE := 4294967296
-        TARGET_RECOVERY_FSTAB := device/qcom/bengal_32go/recovery_non-AB_dynamic_partition.fstab
+        TARGET_RECOVERY_FSTAB := device/qcom/monaco_go/recovery_non-AB_dynamic_partition.fstab
     endif
     ifeq ($(BOARD_KERNEL_SEPARATED_DTBO),true)
         # Enable DTBO for recovery image

@@ -29,7 +29,7 @@ endif
 # Compile Linux Kernel
 #----------------------------------------------------------------------
 ifeq ($(KERNEL_DEFCONFIG),)
-     KERNEL_DEFCONFIG := vendor/bengal_defconfig
+     KERNEL_DEFCONFIG := vendor/monaco-debug_defconfig
 endif
 include device/qcom/kernelscripts/kernel_definitions.mk
 

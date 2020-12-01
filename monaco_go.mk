@@ -31,7 +31,7 @@ PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
 # Disable per_app memcg
 PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 
-DEVICE_PACKAGE_OVERLAYS += device/qcom/bengal_32go/overlay-go
+DEVICE_PACKAGE_OVERLAYS += device/qcom/monaco_go/overlay-go
 
 # Add Runtime Resource Overlay package
 PRODUCT_PACKAGES += \
@@ -129,10 +129,10 @@ PRODUCT_PROPERTY_OVERRIDES  += \
      dalvik.vm.heapminfree=512k \
      dalvik.vm.heapmaxfree=8m
 # Target naming
-PRODUCT_NAME := bengal_32go
-PRODUCT_DEVICE := bengal_32go
+PRODUCT_NAME := monaco_go
+PRODUCT_DEVICE := monaco_go
 PRODUCT_BRAND := qti
-PRODUCT_MODEL := Bengal for arm
+PRODUCT_MODEL := Monaco for arm
 
 
 TARGET_USES_AOSP := false
@@ -146,11 +146,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 TARGET_DISABLE_DISPLAY := false
 
 # Kernel configurations
-TARGET_KERNEL_VERSION := 4.19
+TARGET_KERNEL_VERSION := 5.4
 #Enable llvm support for kernel
 KERNEL_LLVM_SUPPORT := true
 #Enable sd-llvm support for kernel
-KERNEL_SD_LLVM_SUPPORT := true
+KERNEL_SD_LLVM_SUPPORT := false
 
 ###########
 # Target configurations
@@ -192,11 +192,11 @@ PRODUCT_PACKAGES += \
   update_engine_sideload
 
 endif
-DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/bengal_32go/framework_manifest.xml
+DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/monaco_go/framework_manifest.xml
 
-DEVICE_MANIFEST_FILE := device/qcom/bengal_32go/manifest.xml
+DEVICE_MANIFEST_FILE := device/qcom/monaco_go/manifest.xml
 ifeq ($(ENABLE_AB), true)
-DEVICE_MANIFEST_FILE += device/qcom/bengal_32go/manifest_ab.xml
+DEVICE_MANIFEST_FILE += device/qcom/monaco_go/manifest_ab.xml
 endif
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 
@@ -227,7 +227,7 @@ PRODUCT_PROPERTY_OVERRIDES  += \
     ro.opengles.version=196610
 
 # Audio configuration file
--include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/bengal/bengal.mk
+-include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/monaco/monaco.mk
 
 # MIDI feature
 PRODUCT_COPY_FILES += \
