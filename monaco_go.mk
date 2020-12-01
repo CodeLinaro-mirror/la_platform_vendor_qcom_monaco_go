@@ -20,6 +20,7 @@ ALLOW_MISSING_DEPENDENCIES := true
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
 
+
 # Enable DM file preopting to reduce first boot time
 PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
 PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := verify
@@ -168,6 +169,11 @@ ifeq ($(TARGET_USES_5.4_KERNEL), true)
 KERNEL_SD_LLVM_SUPPORT := false
 else
 KERNEL_SD_LLVM_SUPPORT := true
+endif
+
+#disable dpp project
+ifeq ($(TARGET_USES_5.4_KERNEL), true)
+TARGET_EXCLUDES_DISPLAY_PP := true
 endif
 
 ###########

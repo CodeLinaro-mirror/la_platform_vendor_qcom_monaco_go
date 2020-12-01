@@ -105,7 +105,9 @@ endif
 #Enable compilation of oem-extensions to recovery
 #These need to be explicitly
 ifneq ($(AB_OTA_UPDATER),true)
+    ifneq ($(TARGET_USES_5.4_KERNEL), true)
     TARGET_RECOVERY_UPDATER_LIBS += librecovery_updater_msm
+    endif
 endif
 
 TARGET_COPY_OUT_VENDOR := vendor
@@ -177,7 +179,9 @@ USE_SENSOR_MULTI_HAL := true
 
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
     ifeq (,$(findstring perf_defconfig, $(KERNEL_DEFCONFIG)))
+        ifneq ($(TARGET_USES_5.4_KERNEL), true)
         BOARD_VENDOR_KERNEL_MODULES += $(KERNEL_MODULES_OUT)/lkdtm.ko
+        endif
     endif
 endif
 
