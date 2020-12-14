@@ -146,7 +146,20 @@ PRODUCT_PROPERTY_OVERRIDES += \
 TARGET_DISABLE_DISPLAY := false
 
 # Kernel configurations
-TARGET_KERNEL_VERSION := 5.4
+ifneq ($(wildcard kernel/msm-4.19),)
+    TARGET_KERNEL_VERSION := 4.19
+    $(warning "Build with 4.19 kernel.")
+else ifneq ($(wildcard kernel/msm-5.4),)
+    TARGET_KERNEL_VERSION := 5.4
+    $(warning "Build with 5.4 kernel.")
+else
+    $(warning "Build with unknown kernel.")
+endif
+
+ifeq ($(TARGET_KERNEL_VERSION), 5.4)
+TARGET_USES_5.4_KERNEL := true
+endif
+
 #Enable llvm support for kernel
 KERNEL_LLVM_SUPPORT := true
 #Enable sd-llvm support for kernel
