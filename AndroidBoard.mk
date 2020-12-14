@@ -28,8 +28,14 @@ endif
 #----------------------------------------------------------------------
 # Compile Linux Kernel
 #----------------------------------------------------------------------
+ifeq ($(TARGET_KERNEL_VERSION), 4.19)
+ifeq ($(KERNEL_DEFCONFIG),)
+     KERNEL_DEFCONFIG := vendor/bengal_defconfig
+endif
+else ifeq ($(TARGET_KERNEL_VERSION), 5.4)
 ifeq ($(KERNEL_DEFCONFIG),)
      KERNEL_DEFCONFIG := vendor/monaco-debug_defconfig
+endif
 endif
 include device/qcom/kernelscripts/kernel_definitions.mk
 

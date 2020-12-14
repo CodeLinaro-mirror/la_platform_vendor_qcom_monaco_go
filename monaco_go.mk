@@ -162,8 +162,13 @@ endif
 
 #Enable llvm support for kernel
 KERNEL_LLVM_SUPPORT := true
-#Enable sd-llvm support for kernel
+
+#Enable aosp-llvm support for kernel 5.4 compilation
+ifeq ($(TARGET_USES_5.4_KERNEL), true)
 KERNEL_SD_LLVM_SUPPORT := false
+else
+KERNEL_SD_LLVM_SUPPORT := true
+endif
 
 ###########
 # Target configurations
@@ -240,7 +245,7 @@ PRODUCT_PROPERTY_OVERRIDES  += \
     ro.opengles.version=196610
 
 # Audio configuration file
--include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/monaco/monaco.mk
+-include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/bengal/bengal.mk
 
 # MIDI feature
 PRODUCT_COPY_FILES += \
