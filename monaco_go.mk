@@ -6,7 +6,7 @@ ENABLE_AB ?= false
 
 
 # Enable Dynamic partition
-BOARD_DYNAMIC_PARTITION_ENABLE ?= true
+BOARD_DYNAMIC_PARTITION_ENABLE ?= false
 
 SHIPPING_API_LEVEL ?= 29
 ifeq ($(SHIPPING_API_LEVEL),29)
@@ -51,7 +51,7 @@ $(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
 # For QSSI builds, we should skip building the system image. Instead we build the
 # "non-system" images (that we support).
 
-PRODUCT_BUILD_SYSTEM_IMAGE := false
+PRODUCT_BUILD_SYSTEM_IMAGE := true
 PRODUCT_BUILD_SYSTEM_OTHER_IMAGE := false
 PRODUCT_BUILD_VENDOR_IMAGE := true
 PRODUCT_BUILD_PRODUCT_IMAGE := false
