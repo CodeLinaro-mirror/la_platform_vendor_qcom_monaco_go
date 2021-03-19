@@ -1,4 +1,4 @@
-<!-- Copyright (c) 2018-2020 The Linux Foundation. All rights reserved.
+<!-- Copyright (c) 2018-2021 The Linux Foundation. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are
@@ -60,15 +60,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         <version>6.0</version>
         <interface>
             <name>IEffectsFactory</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="hidl">
-        <name>android.hardware.soundtrigger</name>
-        <transport>hwbinder</transport>
-        <version>2.2</version>
-        <interface>
-            <name>ISoundTriggerHw</name>
             <instance>default</instance>
         </interface>
     </hal>
@@ -492,6 +483,15 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         <interface>
             <name>IBluetoothSar</name>
             <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl">
+         <name>vendor.qti.hardware.AGMIPC</name>
+         <transport>hwbinder</transport>
+         <version>1.0</version>
+         <interface>
+             <name>IAGM</name>
+             <instance>default</instance>
         </interface>
     </hal>
     <!-- fm -->
