@@ -175,11 +175,11 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <instance>wifiStats</instance>
         </interface>
     </hal>
-<!--    <hal format="hidl">
+    <hal format="hidl">
        <name>android.hardware.keymaster</name>
        <transport>hwbinder</transport>
        <impl level="generic"></impl>
-       <version>4.0</version>
+       <version>4.1</version>
        <interface>
            <name>IKeymasterDevice</name>
            <instance>default</instance>
@@ -194,7 +194,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
            <name>IGatekeeper</name>
            <instance>default</instance>
        </interface>
-    </hal>-->
+    </hal>
     <hal format="hidl">
         <name>android.hardware.drm</name>
         <transport>hwbinder</transport>
