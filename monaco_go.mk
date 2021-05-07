@@ -182,7 +182,7 @@ endif
 ###########
 # Target configurations
 
-QCOM_BOARD_PLATFORMS += bengal
+QCOM_BOARD_PLATFORMS += monaco
 
 TARGET_USES_QSSI := true
 
