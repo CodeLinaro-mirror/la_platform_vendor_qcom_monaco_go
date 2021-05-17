@@ -140,6 +140,9 @@ TARGET_USES_AOSP := false
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
 
+# diag-router
+TARGET_HAS_DIAG_ROUTER := true
+
 #Binder size property
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.mediacodec.binder.size=256
