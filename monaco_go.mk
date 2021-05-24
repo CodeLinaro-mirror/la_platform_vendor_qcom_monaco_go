@@ -1,5 +1,5 @@
 # Enable AVB 2.0
-BOARD_AVB_ENABLE := true
+BOARD_AVB_ENABLE := false
 
 # Default A/B configuration
 ENABLE_AB ?= false
