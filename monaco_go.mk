@@ -148,6 +148,7 @@ PRODUCT_PROPERTY_OVERRIDES  += \
 # Target naming
 PRODUCT_NAME := monaco_go
 PRODUCT_DEVICE := monaco_go
+PRODUCT_AAPT_CONFIG := mdpi
 PRODUCT_BRAND := qti
 PRODUCT_MODEL := Monaco for arm
 
