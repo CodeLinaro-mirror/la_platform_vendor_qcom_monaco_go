@@ -289,6 +289,9 @@ PRODUCT_PACKAGES += telephony-ext
 
 PRODUCT_BOOT_JARS += tcmiface
 
+# Defined the locales
+PRODUCT_LOCALES := en_US
+
 # Vendor property to enable advanced network scanning
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.radio.enableadvancedscan=true
