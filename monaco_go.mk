@@ -118,7 +118,6 @@ TARGET_SUPPORTS_WEAR_ANDROID := true
 TARGET_SUPPORTS_WEAR_AON := false
 AUDIO_FEATURE_ENABLED_SPLIT_A2DP := true
 TARGET_SYSTEM_PROP := device/qcom/monaco_go/system.prop
-BOARD_HAVE_BLUETOOTH := false
 BOARD_HAVE_QCOM_FM := false
 TARGET_DISABLE_PERF_OPTIMIATIONS := false
 
@@ -319,4 +318,10 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/*.mk)
 #############include power make files##############################################
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/power-vendor-product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/board-defs/legacy/power-vendor-board.mk)
+###################################################################################
+
+#############include BT make files#################################################
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-system-opensource-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-system-proprietary-product)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-vendor-proprietary-product.mk)
 ###################################################################################
