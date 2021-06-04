@@ -281,7 +281,7 @@ PRODUCT_PROPERTY_OVERRIDES  += \
     ro.opengles.version=196610
 
 # Audio configuration file
--include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/bengal/bengal.mk
+-include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/monaco/monaco.mk
 
 # Enable telephpony ims feature
 PRODUCT_COPY_FILES += \
