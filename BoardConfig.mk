@@ -27,6 +27,8 @@ TARGET_NO_KERNEL := false
 BOARD_PRESIL_BUILD := true
 -include $(QCPATH)/common/monaco_go/BoardConfigVendor.mk
 
+SECTOOLS_SECURITY_PROFILE := $(QCPATH)/securemsm/security_profiles/atherton_tz_security_profile.xml
+USESECTOOLV2 := true
 USE_OPENGL_RENDERER := true
 
 ##############################Go configs###########################################
