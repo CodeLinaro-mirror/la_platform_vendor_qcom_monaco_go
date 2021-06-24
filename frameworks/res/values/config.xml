@@ -32,16 +32,4 @@
     <!-- True if the device requires AppWidgetService even if it does not have
          the PackageManager.FEATURE_APP_WIDGETS feature -->
     <bool name="config_enableAppWidgetService">true</bool>
-
-   <string translatable="false" name="config_mainBuiltInDisplayCutout">
-     M 0,0
-     L -173, 0
-     L -162.9859, 52.0
-     C -161.0157, 57.25359834575 -151.6857, 82 -120.20, 82.0
-     L 120.2, 82.0
-     C 151.6857, 82.0 161.0157, 57.25359834575 162.9859, 52.0
-     L 173, 0
-     Z
-   </string>
-   <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
 </resources>
