@@ -37,10 +37,6 @@ PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 
 DEVICE_PACKAGE_OVERLAYS += device/qcom/monaco_go/overlay-go
 
-# Add Runtime Resource Overlay package
-PRODUCT_PACKAGES += \
-    FrameworksResTargetGo
-
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.2-service-lazy
 
