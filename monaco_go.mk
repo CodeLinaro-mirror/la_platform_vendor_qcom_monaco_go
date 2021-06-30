@@ -19,7 +19,7 @@ ALLOW_MISSING_DEPENDENCIES := true
 ##############################Go configs###########################################
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
-
+PRODUCT_PROPERTY_OVERRIDES += ro.config.low_ram=true
 
 # Enable DM file preopting to reduce first boot time
 PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
@@ -29,7 +29,6 @@ DONT_UNCOMPRESS_PRIV_APPS_DEXS := true
 
 # Reduces GC frequency of foreground apps by 50%
 PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
-PRODUCT_PROPERTY_OVERRIDES += ro.lmk.upgrade_pressure=0
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 
 # Disable per_app memcg
