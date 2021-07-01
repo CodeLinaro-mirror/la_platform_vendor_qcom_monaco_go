@@ -36,6 +36,15 @@
    The default is false. -->
    <bool name="config_suspendWhenScreenOffDueToProximity">true</bool>
 
+   <!-- If true, enables auto-rotation features using the accelerometer.
+     Otherwise, auto-rotation is disabled.  Applications may still request
+     to use specific orientations but the sensor is ignored and sensor-based
+     orientations are not available.  Furthermore, all auto-rotation related
+     settings are omitted from the system UI.  In certain situations we may
+     still use the accelerometer to determine the orientation, such as when
+     docked if the dock is configured to enable the accelerometer. -->
+   <bool name="config_supportAutoRotation">false</bool>
+
    <!-- Should the device show AM/PM in unlock screen -->
   <!-- <bool name="config_show_ampm_in_unlock_screen">true</bool> -->
 
