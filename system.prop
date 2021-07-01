@@ -184,3 +184,6 @@ qemu.hw.mainkeys=1
 
 #Expose aux camera for below packages
 vendor.camera.aux.packagelist=org.codeaurora.snapcam
+
+config.disable_serial=true
+config.disable_consumerir=true
