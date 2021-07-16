@@ -35,7 +35,7 @@ PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 # Disable per_app memcg
 PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 
-DEVICE_PACKAGE_OVERLAYS += device/qcom/monaco_go/overlay-go
+PRODUCT_PACKAGE_OVERLAYS := device/qcom/monaco_go/overlay-go
 
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.2-service-lazy
