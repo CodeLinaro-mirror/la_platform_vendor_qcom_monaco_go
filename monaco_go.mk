@@ -19,7 +19,7 @@ ALLOW_MISSING_DEPENDENCIES := true
 ##############################Go configs###########################################
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
-
+PRODUCT_PROPERTY_OVERRIDES += ro.config.low_ram=true
 
 # Enable DM file preopting to reduce first boot time
 PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
@@ -29,14 +29,12 @@ DONT_UNCOMPRESS_PRIV_APPS_DEXS := true
 
 # Reduces GC frequency of foreground apps by 50%
 PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
+PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
+
 # Disable per_app memcg
 PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 
-DEVICE_PACKAGE_OVERLAYS += device/qcom/monaco_go/overlay-go
-
-# Add Runtime Resource Overlay package
-PRODUCT_PACKAGES += \
-    FrameworksResTargetGo
+PRODUCT_PACKAGE_OVERLAYS := device/qcom/monaco_go/overlay-go
 
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.2-service-lazy
@@ -106,7 +104,19 @@ BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 $(call inherit-product, build/make/target/product/gsi_keys.mk)
 endif
 
-BOARD_HAVE_BLUETOOTH := false
+####################Wearable flags Start###########################
+BOARD_COMMON_DIR := device/qcom/common
+BOARD_SEPOLICY_DIR := device/qcom/sepolicy
+BOARD_DLKM_DIR := device/qcom/common/dlkm
+BOARD_DISPLAY_HAL := hardware/qcom/display
+BOARD_BT_DIR := hardware/qcom/bt
+BOARD_OPENSOURCE_DIR := vendor/qcom/opensource
+TARGET_SUPPORTS_WEARABLES := true
+TARGET_SUPPORTS_WEAR_OS := false
+TARGET_SUPPORTS_WEAR_ANDROID := true
+TARGET_SUPPORTS_WEAR_AON := false
+AUDIO_FEATURE_ENABLED_SPLIT_A2DP := true
+TARGET_SYSTEM_PROP := device/qcom/monaco_go/system.prop
 BOARD_HAVE_QCOM_FM := false
 TARGET_DISABLE_PERF_OPTIMIATIONS := false
 
@@ -115,9 +125,14 @@ TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 # privapp-permissions whitelisting (To Fix CTS :privappPermissionsMustBeEnforced)
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
 
-$(call inherit-product, device/qcom/vendor-common/common.mk)
+$(call inherit-product, device/qcom/common/common.mk)
 
-$(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
+# Set hardware type to watch
+PRODUCT_COPY_FILES += \
+    device/qcom/monaco_go/wearable_core_hardware.xml:system/etc/permissions/wearable_core_hardware.xml
+PRODUCT_CHARACTERISTICS := nosdcard,watch
+
+#####################Wearable flags End############################
 
 # Temporary bring-up config -->
 PRODUCT_SUPPORTS_VERITY := false
@@ -132,6 +147,7 @@ PRODUCT_PROPERTY_OVERRIDES  += \
 # Target naming
 PRODUCT_NAME := monaco_go
 PRODUCT_DEVICE := monaco_go
+PRODUCT_AAPT_CONFIG := mdpi
 PRODUCT_BRAND := qti
 PRODUCT_MODEL := Monaco for arm
 
@@ -139,6 +155,10 @@ PRODUCT_MODEL := Monaco for arm
 TARGET_USES_AOSP := false
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
+
+ifeq ($(TARGET_USES_AOSP),true)
+TARGET_DISABLE_DASH := true
+endif
 
 # diag-router
 TARGET_HAS_DIAG_ROUTER := true
@@ -206,7 +226,7 @@ ifeq ($(ENABLE_AB), true)
 PRODUCT_PACKAGES += update_engine \
     update_engine_client \
     update_verifier \
-    bootctrl.bengal \
+    bootctrl.monaco \
     android.hardware.boot@1.0-impl \
     android.hardware.boot@1.0-service
 
@@ -226,23 +246,18 @@ ifeq ($(ENABLE_AB), true)
 DEVICE_MANIFEST_FILE += device/qcom/monaco_go/manifest_ab.xml
 endif
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
+    vendor/qcom/opensource/core-utils/vendor_framework_compatibility_matrix.xml
 
 # Kernel modules install path
 KERNEL_MODULES_INSTALL := dlkm
 KERNEL_MODULES_OUT := out/target/product/$(PRODUCT_NAME)/$(KERNEL_MODULES_INSTALL)/lib/modules
 
-# MIDI feature
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
+
 
 #FEATURE_OPENGLES_EXTENSION_PACK support string config file
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml
-
-# Vibrator
-PRODUCT_PACKAGES += \
-    android.hardware.vibrator@1.0-impl \
-    android.hardware.vibrator@1.0-service \
 
 #
 # system prop for opengles version
@@ -254,11 +269,13 @@ PRODUCT_PROPERTY_OVERRIDES  += \
     ro.opengles.version=196610
 
 # Audio configuration file
--include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/bengal/bengal.mk
+-include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/monaco/monaco.mk
 
-# MIDI feature
+# Enable telephpony ims feature
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
+
+
 
 #Enable full treble flag
 PRODUCT_FULL_TREBLE_OVERRIDE := true
@@ -271,6 +288,9 @@ PRODUCT_BOOT_JARS += telephony-ext
 PRODUCT_PACKAGES += telephony-ext
 
 PRODUCT_BOOT_JARS += tcmiface
+
+# Defined the locales
+PRODUCT_LOCALES := en_US
 
 # Vendor property to enable advanced network scanning
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -287,7 +307,7 @@ ro.crypto.allow_encrypt_override = true
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
-include device/qcom/wlan/bengal/wlan.mk
+include device/qcom/wlan/monaco/wlan.mk
 
 ###################################################################################
 # This is the End of target.mk file.
@@ -301,4 +321,10 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/*.mk)
 #############include power make files##############################################
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/power-vendor-product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/board-defs/legacy/power-vendor-board.mk)
+###################################################################################
+
+#############include BT make files#################################################
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-system-opensource-product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-system-proprietary-product)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-vendor-proprietary-product.mk)
 ###################################################################################

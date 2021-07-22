@@ -25,7 +25,7 @@ TARGET_USES_UEFI := true
 TARGET_NO_KERNEL := false
 
 BOARD_PRESIL_BUILD := true
--include $(QCPATH)/common/bengal_32go/BoardConfigVendor.mk
+-include $(QCPATH)/common/monaco_go/BoardConfigVendor.mk
 
 USE_OPENGL_RENDERER := true
 
@@ -66,9 +66,8 @@ BOARD_USES_METADATA_PARTITION := true
 
 ### Dynamic partition Handling
 ifneq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
-    BOARD_VENDORIMAGE_PARTITION_SIZE := 1073741824
-    BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3221225472
-    BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
+    BOARD_VENDORIMAGE_PARTITION_SIZE := 524288000
+    BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1287651328
     ifeq ($(ENABLE_AB), true)
         TARGET_NO_RECOVERY := true
         BOARD_USES_RECOVERY_AS_BOOT := true
@@ -117,7 +116,7 @@ TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 BOARD_BOOTIMAGE_PARTITION_SIZE := 0x06000000
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 4939212390
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 1971322880
 BOARD_PERSISTIMAGE_PARTITION_SIZE := 33554432
 BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_METADATAIMAGE_PARTITION_SIZE := 16777216
@@ -129,7 +128,7 @@ BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
 TARGET_USES_ION := true
 TARGET_USES_NEW_ION_API := true
 
-BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x4a98000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 vmalloc=115M loop.max_part=7
+BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x4a98000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 vmalloc=115M loop.max_part=7 iptable_raw.raw_before_defrag=1 ip6table_raw.raw_before_defrag=1 cgroup.memory=nokmem,nosocket
 
 BOARD_KERNEL_BASE        := 0x00000000
 BOARD_KERNEL_PAGESIZE    := 4096
@@ -192,6 +191,8 @@ endif
 # TODO: Relocate the system Board.mk files pickup into qssi lunch, once it is up.
 -include vendor/qcom/defs/board-defs/system/*.mk
 -include vendor/qcom/defs/board-defs/vendor/*.mk
+-include vendor/qcom/defs/board-defs/legacy/bt-commonsys-intf-legacy-board.mk
+-include vendor/qcom/defs/board-defs/legacy/bt-vendor-proprietary-board.mk
 #################################################################################
 
 BUILD_BROKEN_DUP_RULES := true
@@ -204,7 +205,7 @@ PMIC_QG_SUPPORT := true
 # wlan specific
 #----------------------------------------------------------------------
 ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
-include device/qcom/wlan/bengal/BoardConfigWlan.mk
+include device/qcom/wlan/monaco/BoardConfigWlan.mk
 endif
 
 BUILD_BROKEN_NINJA_USES_ENV_VARS := SDCLANG_AE_CONFIG SDCLANG_CONFIG SDCLANG_SA_ENABLED
@@ -216,3 +217,4 @@ BUILD_BROKEN_USES_BUILD_HOST_STATIC_LIBRARY := true
 BUILD_BROKEN_USES_BUILD_HOST_EXECUTABLE := true
 BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
 
+include device/qcom/sepolicy/SEPolicy.mk
