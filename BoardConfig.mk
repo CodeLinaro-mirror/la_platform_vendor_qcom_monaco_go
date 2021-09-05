@@ -3,9 +3,7 @@
 # Product-specific compile-time definitions.
 #
 
-ifeq ($(SHIPPING_API_LEVEL),29)
-   BOARD_SYSTEMSDK_VERSIONS := 29
-endif
+BOARD_SYSTEMSDK_VERSIONS := $(SHIPPING_API_LEVEL)
 
 TARGET_BOARD_PLATFORM := monaco
 TARGET_BOOTLOADER_BOARD_NAME := monaco
@@ -27,6 +25,8 @@ TARGET_NO_KERNEL := false
 BOARD_PRESIL_BUILD := true
 -include $(QCPATH)/common/monaco_go/BoardConfigVendor.mk
 
+SECTOOLS_SECURITY_PROFILE := $(QCPATH)/securemsm/security_profiles/atherton_tz_security_profile.xml
+USESECTOOLV2 := true
 USE_OPENGL_RENDERER := true
 
 ##############################Go configs###########################################

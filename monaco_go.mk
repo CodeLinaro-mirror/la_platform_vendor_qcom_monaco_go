@@ -8,10 +8,8 @@ ENABLE_AB ?= false
 # Enable Dynamic partition
 BOARD_DYNAMIC_PARTITION_ENABLE ?= false
 
-SHIPPING_API_LEVEL ?= 29
-ifeq ($(SHIPPING_API_LEVEL),29)
-   PRODUCT_SHIPPING_API_LEVEL := 29
-endif
+SHIPPING_API_LEVEL ?= 30
+PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
 
 # Temporary bring-up config -->
 ALLOW_MISSING_DEPENDENCIES := true
@@ -219,6 +217,7 @@ PRODUCT_PACKAGES += libGLES_android
 
 PRODUCT_PACKAGES += fs_config_files
 PRODUCT_PACKAGES += gpio-keys.kl
+PRODUCT_PACKAGES += qpnp_pon.kl
 PRODUCT_PACKAGES += libvolumelistener
 
 ifeq ($(ENABLE_AB), true)
