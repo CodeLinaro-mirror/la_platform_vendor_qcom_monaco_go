@@ -267,6 +267,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PROPERTY_OVERRIDES  += \
     ro.opengles.version=196610
 
+# Audio QSSI configuration file
+$(call inherit-product-if-exists, vendor/qcom/opensource/commonsys/audio/configs/qssi/qssi.mk)
+
 # Audio configuration file
 -include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/monaco/monaco.mk
 
