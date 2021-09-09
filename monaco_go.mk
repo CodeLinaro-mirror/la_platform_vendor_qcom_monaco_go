@@ -1,18 +1,3 @@
-# Enable AVB 2.0
-BOARD_AVB_ENABLE := true
-
-# Default A/B configuration
-ENABLE_AB ?= false
-
-
-# Enable Dynamic partition
-BOARD_DYNAMIC_PARTITION_ENABLE ?= false
-
-SHIPPING_API_LEVEL ?= 30
-PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
-
-# Temporary bring-up config -->
-ALLOW_MISSING_DEPENDENCIES := true
 
 ##############################Go configs###########################################
 #Go variant flag
@@ -49,64 +34,6 @@ $(call inherit-product, build/target/product/go_defaults.mk)
 $(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
 #########################End of Go configs########################################
 
-# For QSSI builds, we should skip building the system image. Instead we build the
-# "non-system" images (that we support).
-
-PRODUCT_BUILD_SYSTEM_IMAGE := true
-PRODUCT_BUILD_SYSTEM_OTHER_IMAGE := false
-PRODUCT_BUILD_VENDOR_IMAGE := true
-PRODUCT_BUILD_PRODUCT_IMAGE := false
-PRODUCT_BUILD_PRODUCT_SERVICES_IMAGE := false
-PRODUCT_BUILD_ODM_IMAGE := false
-PRODUCT_BUILD_CACHE_IMAGE := true
-PRODUCT_BUILD_RAMDISK_IMAGE := true
-PRODUCT_BUILD_USERDATA_IMAGE := true
-
-TARGET_SKIP_OTA_PACKAGE := true
-
-BUILD_BROKEN_DUP_RULES := true
-
-ifneq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
-# Enable chain partition for system, to facilitate system-only OTA in Treble.
-BOARD_AVB_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
-BOARD_AVB_SYSTEM_ALGORITHM := SHA256_RSA2048
-BOARD_AVB_SYSTEM_ROLLBACK_INDEX := 0
-BOARD_AVB_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
-else
-PRODUCT_USE_DYNAMIC_PARTITIONS := true
-PRODUCT_PACKAGES += fastbootd
-# Add default implementation of fastboot HAL.
-PRODUCT_PACKAGES += android.hardware.fastboot@1.0-impl-mock
-# f2fs utilities
-PRODUCT_PACKAGES += \
- sg_write_buffer \
- f2fs_io \
- check_f2fs
-
-# Userdata checkpoint
-PRODUCT_PACKAGES += \
- checkpoint_gc
-
-ifeq ($(ENABLE_AB), true)
-# Userdata checkpoint start
-AB_OTA_POSTINSTALL_CONFIG += \
-RUN_POSTINSTALL_vendor=true \
-POSTINSTALL_PATH_vendor=bin/checkpoint_gc \
-FILESYSTEM_TYPE_vendor=ext4 \
-POSTINSTALL_OPTIONAL_vendor=true
-# Userdata checkpoint end
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
-else
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
-endif
-BOARD_AVB_VBMETA_SYSTEM := system
-BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
-BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
-BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
-BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
-$(call inherit-product, build/make/target/product/gsi_keys.mk)
-endif
-
 ####################Wearable flags Start###########################
 BOARD_COMMON_DIR := device/qcom/common
 BOARD_SEPOLICY_DIR := device/qcom/sepolicy
@@ -139,6 +66,94 @@ PRODUCT_CHARACTERISTICS := nosdcard,watch
 
 PRODUCT_COPY_FILES += \
     frameworks/base/data/sounds/effects/camera_click.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/camera_click.ogg
+
+# Temporary bring-up config -->
+ALLOW_MISSING_DEPENDENCIES := true
+
+# Enable AVB 2.0
+BOARD_AVB_ENABLE := true
+
+# Default A/B configuration
+ENABLE_AB := true
+
+# Enable virtual-ab by default
+ENABLE_VIRTUAL_AB := true
+ifeq ($(ENABLE_VIRTUAL_AB), true)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
+endif
+
+# Enable Dynamic partition
+BOARD_DYNAMIC_PARTITION_ENABLE ?= true
+
+# Set API Level for R
+SHIPPING_API_LEVEL ?= 30
+PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
+
+#Suppot to compile recovery without msm headers
+TARGET_HAS_GENERIC_KERNEL_HEADERS := true
+
+# Include mainline components
+PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := true
+
+#Enable product partition Native I/F. It is automatically set to current if
+#the shipping API level for the target is greater than 29
+PRODUCT_PRODUCT_VNDK_VERSION := current
+
+#Enable product partition Java I/F. It is automatically set to true if
+#the shipping API level for the target is greater than 29
+PRODUCT_ENFORCE_PRODUCT_PARTITION_INTERFACE := true
+
+ifeq ($(ENABLE_AB), true)
+PRODUCT_BUILD_CACHE_IMAGE := false
+else
+PRODUCT_BUILD_CACHE_IMAGE := true
+endif
+PRODUCT_BUILD_RAMDISK_IMAGE := true
+PRODUCT_BUILD_USERDATA_IMAGE := true
+
+ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+# Enable product partition
+PRODUCT_BUILD_PRODUCT_IMAGE := true
+# Enable System_ext
+PRODUCT_BUILD_SYSTEM_EXT_IMAGE := true
+
+PRODUCT_BUILD_ODM_IMAGE := true
+PRODUCT_PACKAGES += fastbootd
+# Add default implementation of fastboot HAL.
+PRODUCT_PACKAGES += android.hardware.fastboot@1.0-impl-mock
+
+# enable vbmeta_system
+BOARD_AVB_VBMETA_SYSTEM := system product system_ext
+BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
+BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
+BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
+BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
+$(call inherit-product, build/make/target/product/gsi_keys.mk)
+endif
+# f2fs utilities
+ PRODUCT_PACKAGES += \
+     sg_write_buffer \
+     f2fs_io \
+     check_f2fs
+
+ # Userdata checkpoint
+ PRODUCT_PACKAGES += \
+     checkpoint_gc
+
+ ifeq ($(ENABLE_AB), true)
+  AB_OTA_POSTINSTALL_CONFIG += \
+      RUN_POSTINSTALL_vendor=true \
+      POSTINSTALL_PATH_vendor=bin/checkpoint_gc \
+      FILESYSTEM_TYPE_vendor=ext4 \
+      POSTINSTALL_OPTIONAL_vendor=true
+   PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
+ else
+   PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
+ endif
+
+#fstab.qcom
+PRODUCT_PACKAGES += fstab.qcom
 
 # Temporary bring-up config -->
 PRODUCT_SUPPORTS_VERITY := false
@@ -210,8 +225,6 @@ endif
 
 QCOM_BOARD_PLATFORMS += monaco
 
-TARGET_USES_QSSI := true
-
 #Default vendor image configuration
 ENABLE_VENDOR_IMAGE := true
 
@@ -233,9 +246,9 @@ ifeq ($(ENABLE_AB), true)
 PRODUCT_PACKAGES += update_engine \
     update_engine_client \
     update_verifier \
-    bootctrl.monaco \
-    android.hardware.boot@1.0-impl \
-    android.hardware.boot@1.0-service
+    android.hardware.boot@1.1-impl-qti \
+    android.hardware.boot@1.1-impl-qti.recovery \
+    android.hardware.boot@1.1-service
 
 PRODUCT_HOST_PACKAGES += \
     brillo_update_payload
