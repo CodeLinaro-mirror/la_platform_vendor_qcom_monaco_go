@@ -132,6 +132,9 @@ PRODUCT_CHARACTERISTICS := nosdcard,watch
 
 #####################Wearable flags End############################
 
+PRODUCT_COPY_FILES += \
+    frameworks/base/data/sounds/effects/camera_click.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/camera_click.ogg
+
 # Temporary bring-up config -->
 PRODUCT_SUPPORTS_VERITY := false
 # Temporary bring-up config <--
