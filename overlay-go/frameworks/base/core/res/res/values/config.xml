@@ -101,4 +101,8 @@
 
    <integer name="config_shortPressOnPowerBehavior">6</integer>
 
+   <!-- default enable dark theme -->
+   <integer name="config_defaultNightMode">2</integer>
+
+   <integer name="config_minimumScreenOffTimeout">5000</integer>
 </resources>

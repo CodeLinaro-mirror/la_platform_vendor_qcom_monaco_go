@@ -37,6 +37,11 @@ PRODUCT_PACKAGE_OVERLAYS := device/qcom/monaco_go/overlay-go
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.2-service-lazy
 
+PRODUCT_PACKAGES += \
+    android.hardware.sensors@2.1-service.multihal \
+    android.hardware.sensors@2.0-ScopedWakelock
+
+
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
 
@@ -269,6 +274,9 @@ PRODUCT_COPY_FILES += \
 # 196610 is decimal for 0x30002 to report version 3.2
 PRODUCT_PROPERTY_OVERRIDES  += \
     ro.opengles.version=196610
+
+# Audio QSSI configuration file
+$(call inherit-product-if-exists, vendor/qcom/opensource/commonsys/audio/configs/qssi/qssi.mk)
 
 # Audio configuration file
 -include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/monaco/monaco.mk
