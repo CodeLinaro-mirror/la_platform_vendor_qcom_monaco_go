@@ -27,6 +27,11 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors@2.0-ScopedWakelock
 
 
+#Enable WearQSTA
+PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp=1
+#WearQSTA Wakelock by default disabled
+PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp.lock=0
+
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
 
