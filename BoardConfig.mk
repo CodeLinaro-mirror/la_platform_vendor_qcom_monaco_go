@@ -176,6 +176,13 @@ ADD_RADIO_FILES := true
 # Enable sensor multi HAL
 USE_SENSOR_MULTI_HAL := true
 
+#namespace definition for librecovery_updater
+#differentiate legacy 'sg' or 'bsg' 'non-ufs' framework
+SOONG_CONFIG_NAMESPACES += ufsbsg
+
+SOONG_CONFIG_ufsbsg += ufsframework
+SOONG_CONFIG_ufsbsg_ufsframework := non_ufs
+
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
     ifeq (,$(findstring perf_defconfig, $(KERNEL_DEFCONFIG)))
         ifneq ($(TARGET_USES_5.4_KERNEL), true)
