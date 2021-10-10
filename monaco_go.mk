@@ -266,7 +266,7 @@ KERNEL_MODULES_OUT := out/target/product/$(PRODUCT_NAME)/$(KERNEL_MODULES_INSTAL
 # 196609 is decimal for 0x30001 to report version 3.1
 # 196610 is decimal for 0x30002 to report version 3.2
 PRODUCT_PROPERTY_OVERRIDES  += \
-    ro.opengles.version=196610
+    ro.opengles.version=196609
 
 # Audio QSSI configuration file
 $(call inherit-product-if-exists, vendor/qcom/opensource/commonsys/audio/configs/qssi/qssi.mk)
