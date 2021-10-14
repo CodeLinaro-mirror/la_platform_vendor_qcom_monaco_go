@@ -123,7 +123,6 @@ PRODUCT_BUILD_PRODUCT_IMAGE := true
 # Enable System_ext
 PRODUCT_BUILD_SYSTEM_EXT_IMAGE := true
 
-PRODUCT_BUILD_ODM_IMAGE := true
 PRODUCT_PACKAGES += fastbootd
 # Add default implementation of fastboot HAL.
 PRODUCT_PACKAGES += android.hardware.fastboot@1.0-impl-mock
