@@ -191,6 +191,11 @@ ifeq ($(TARGET_USES_AOSP),true)
 TARGET_DISABLE_DASH := true
 endif
 
+#Enable SecureElement to support  on LAW.UM.2.0
+ifeq ($(TARGET_SUPPORTS_WEARABLES),true)
+PRODUCT_PACKAGES += SecureElement
+endif
+
 # diag-router
 TARGET_HAS_DIAG_ROUTER := true
 
