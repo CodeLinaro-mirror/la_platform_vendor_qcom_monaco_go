@@ -338,7 +338,7 @@ ro.crypto.allow_encrypt_override = true
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
-include device/qcom/wlan/monaco/wlan.mk
+include device/qcom/wlan/monaco_go/wlan.mk
 
 ###################################################################################
 # This is the End of target.mk file.
