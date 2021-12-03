@@ -210,7 +210,7 @@ PMIC_QG_SUPPORT := true
 # wlan specific
 #----------------------------------------------------------------------
 ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
-include device/qcom/wlan/monaco/BoardConfigWlan.mk
+include device/qcom/wlan/monaco_go/BoardConfigWlan.mk
 endif
 
 BUILD_BROKEN_NINJA_USES_ENV_VARS := SDCLANG_AE_CONFIG SDCLANG_CONFIG SDCLANG_SA_ENABLED

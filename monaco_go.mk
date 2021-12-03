@@ -26,7 +26,7 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors@2.1-service.multihal \
     android.hardware.sensors@2.0-ScopedWakelock
 
-
+PRODUCT_PROPERTY_OVERRIDES += persist.vendor.sensors.enable.bypass_worker=true
 #Enable WearQSTA
 PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp=1
 #WearQSTA Wakelock by default disabled
@@ -57,6 +57,10 @@ TARGET_DISABLE_PERF_OPTIMIATIONS := false
 
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
+# Enable incremental fs
+PRODUCT_PROPERTY_OVERRIDES += \
+     ro.incremental.enable=yes
+
 # privapp-permissions whitelisting (To Fix CTS :privappPermissionsMustBeEnforced)
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
 
@@ -86,6 +90,8 @@ ENABLE_VIRTUAL_AB := true
 ifeq ($(ENABLE_VIRTUAL_AB), true)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 endif
+
+$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
 # Enable Dynamic partition
 BOARD_DYNAMIC_PARTITION_ENABLE ?= true
@@ -183,6 +189,11 @@ TARGET_USES_QCOM_BSP := false
 
 ifeq ($(TARGET_USES_AOSP),true)
 TARGET_DISABLE_DASH := true
+endif
+
+#Enable SecureElement to support  on LAW.UM.2.0
+ifeq ($(TARGET_SUPPORTS_WEARABLES),true)
+PRODUCT_PACKAGES += SecureElement
 endif
 
 # diag-router
@@ -327,7 +338,7 @@ ro.crypto.allow_encrypt_override = true
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
-include device/qcom/wlan/monaco/wlan.mk
+include device/qcom/wlan/monaco_go/wlan.mk
 
 ###################################################################################
 # This is the End of target.mk file.

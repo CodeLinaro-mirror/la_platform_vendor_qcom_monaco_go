@@ -109,7 +109,7 @@ endif
 # wlan specific
 #----------------------------------------------------------------------
 ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
-include device/qcom/wlan/monaco/AndroidBoardWlan.mk
+include device/qcom/wlan/monaco_go/AndroidBoardWlan.mk
 endif
 
 #----------------------------------------------------------------------
