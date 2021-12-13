@@ -71,6 +71,9 @@ PRODUCT_COPY_FILES += \
     device/qcom/monaco_go/wearable_core_hardware.xml:system/etc/permissions/wearable_core_hardware.xml
 PRODUCT_CHARACTERISTICS := nosdcard,watch
 
+PRODUCT_COPY_FILES += \
+device/qcom/common/wearable_excluded_core_hardware.xml:system/etc/permissions/wearable_excluded_core_hardware.xml
+
 #####################Wearable flags End############################
 
 PRODUCT_COPY_FILES += \
