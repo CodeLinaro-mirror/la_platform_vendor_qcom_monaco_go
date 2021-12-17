@@ -1,18 +1,3 @@
-# Enable AVB 2.0
-BOARD_AVB_ENABLE := true
-
-# Default A/B configuration
-ENABLE_AB ?= false
-
-
-# Enable Dynamic partition
-BOARD_DYNAMIC_PARTITION_ENABLE ?= false
-
-SHIPPING_API_LEVEL ?= 30
-PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
-
-# Temporary bring-up config -->
-ALLOW_MISSING_DEPENDENCIES := true
 
 ##############################Go configs###########################################
 #Go variant flag
@@ -32,8 +17,6 @@ PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 # Disable per_app memcg
 PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 
-PRODUCT_PACKAGE_OVERLAYS := device/qcom/monaco_go/overlay-go
-
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.2-service-lazy
 
@@ -41,6 +24,11 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors@2.1-service.multihal \
     android.hardware.sensors@2.0-ScopedWakelock
 
+PRODUCT_PROPERTY_OVERRIDES += persist.vendor.sensors.enable.bypass_worker=true
+#Enable WearQSTA
+PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp=1
+#WearQSTA Wakelock by default disabled
+PRODUCT_PROPERTY_OVERRIDES += ro.vendor.sensors.wearqstp.lock=0
 
 # Configstore is disabled for Android Go targets
 PRODUCT_PACKAGES += disable_configstore
@@ -48,64 +36,6 @@ PRODUCT_PACKAGES += disable_configstore
 $(call inherit-product, build/target/product/go_defaults.mk)
 $(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
 #########################End of Go configs########################################
-
-# For QSSI builds, we should skip building the system image. Instead we build the
-# "non-system" images (that we support).
-
-PRODUCT_BUILD_SYSTEM_IMAGE := true
-PRODUCT_BUILD_SYSTEM_OTHER_IMAGE := false
-PRODUCT_BUILD_VENDOR_IMAGE := true
-PRODUCT_BUILD_PRODUCT_IMAGE := false
-PRODUCT_BUILD_PRODUCT_SERVICES_IMAGE := false
-PRODUCT_BUILD_ODM_IMAGE := false
-PRODUCT_BUILD_CACHE_IMAGE := true
-PRODUCT_BUILD_RAMDISK_IMAGE := true
-PRODUCT_BUILD_USERDATA_IMAGE := true
-
-TARGET_SKIP_OTA_PACKAGE := true
-
-BUILD_BROKEN_DUP_RULES := true
-
-ifneq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
-# Enable chain partition for system, to facilitate system-only OTA in Treble.
-BOARD_AVB_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
-BOARD_AVB_SYSTEM_ALGORITHM := SHA256_RSA2048
-BOARD_AVB_SYSTEM_ROLLBACK_INDEX := 0
-BOARD_AVB_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
-else
-PRODUCT_USE_DYNAMIC_PARTITIONS := true
-PRODUCT_PACKAGES += fastbootd
-# Add default implementation of fastboot HAL.
-PRODUCT_PACKAGES += android.hardware.fastboot@1.0-impl-mock
-# f2fs utilities
-PRODUCT_PACKAGES += \
- sg_write_buffer \
- f2fs_io \
- check_f2fs
-
-# Userdata checkpoint
-PRODUCT_PACKAGES += \
- checkpoint_gc
-
-ifeq ($(ENABLE_AB), true)
-# Userdata checkpoint start
-AB_OTA_POSTINSTALL_CONFIG += \
-RUN_POSTINSTALL_vendor=true \
-POSTINSTALL_PATH_vendor=bin/checkpoint_gc \
-FILESYSTEM_TYPE_vendor=ext4 \
-POSTINSTALL_OPTIONAL_vendor=true
-# Userdata checkpoint end
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
-else
-PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
-endif
-BOARD_AVB_VBMETA_SYSTEM := system
-BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
-BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
-BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
-BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
-$(call inherit-product, build/make/target/product/gsi_keys.mk)
-endif
 
 ####################Wearable flags Start###########################
 BOARD_COMMON_DIR := device/qcom/common
@@ -125,10 +55,16 @@ TARGET_DISABLE_PERF_OPTIMIATIONS := false
 
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
+# Enable incremental fs
+PRODUCT_PROPERTY_OVERRIDES += \
+     ro.incremental.enable=yes
+
 # privapp-permissions whitelisting (To Fix CTS :privappPermissionsMustBeEnforced)
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
 
 $(call inherit-product, device/qcom/common/common.mk)
+
+PRODUCT_PACKAGE_OVERLAYS += device/qcom/monaco_go/overlay-go
 
 # Set hardware type to watch
 PRODUCT_COPY_FILES += \
@@ -139,6 +75,95 @@ PRODUCT_CHARACTERISTICS := nosdcard,watch
 
 PRODUCT_COPY_FILES += \
     frameworks/base/data/sounds/effects/camera_click.ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/camera_click.ogg
+
+# Temporary bring-up config -->
+ALLOW_MISSING_DEPENDENCIES := true
+
+# Enable AVB 2.0
+BOARD_AVB_ENABLE := true
+
+# Default A/B configuration
+ENABLE_AB := true
+
+# Enable virtual-ab by default
+ENABLE_VIRTUAL_AB := true
+ifeq ($(ENABLE_VIRTUAL_AB), true)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
+endif
+
+$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
+
+# Enable Dynamic partition
+BOARD_DYNAMIC_PARTITION_ENABLE ?= true
+
+# Set API Level for R
+SHIPPING_API_LEVEL ?= 30
+PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
+
+#Suppot to compile recovery without msm headers
+TARGET_HAS_GENERIC_KERNEL_HEADERS := true
+
+# Include mainline components
+PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := true
+
+#Enable product partition Native I/F. It is automatically set to current if
+#the shipping API level for the target is greater than 29
+PRODUCT_PRODUCT_VNDK_VERSION := current
+
+#Enable product partition Java I/F. It is automatically set to true if
+#the shipping API level for the target is greater than 29
+PRODUCT_ENFORCE_PRODUCT_PARTITION_INTERFACE := true
+
+ifeq ($(ENABLE_AB), true)
+PRODUCT_BUILD_CACHE_IMAGE := false
+else
+PRODUCT_BUILD_CACHE_IMAGE := true
+endif
+PRODUCT_BUILD_RAMDISK_IMAGE := true
+PRODUCT_BUILD_USERDATA_IMAGE := true
+
+ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+# Enable product partition
+PRODUCT_BUILD_PRODUCT_IMAGE := true
+# Enable System_ext
+PRODUCT_BUILD_SYSTEM_EXT_IMAGE := true
+
+PRODUCT_PACKAGES += fastbootd
+# Add default implementation of fastboot HAL.
+PRODUCT_PACKAGES += android.hardware.fastboot@1.0-impl-mock
+
+# enable vbmeta_system
+BOARD_AVB_VBMETA_SYSTEM := system product system_ext
+BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
+BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
+BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
+BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
+$(call inherit-product, build/make/target/product/gsi_keys.mk)
+endif
+# f2fs utilities
+ PRODUCT_PACKAGES += \
+     sg_write_buffer \
+     f2fs_io \
+     check_f2fs
+
+ # Userdata checkpoint
+ PRODUCT_PACKAGES += \
+     checkpoint_gc
+
+ ifeq ($(ENABLE_AB), true)
+  AB_OTA_POSTINSTALL_CONFIG += \
+      RUN_POSTINSTALL_vendor=true \
+      POSTINSTALL_PATH_vendor=bin/checkpoint_gc \
+      FILESYSTEM_TYPE_vendor=ext4 \
+      POSTINSTALL_OPTIONAL_vendor=true
+   PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
+ else
+   PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_non_AB_dynamic_partition.qti:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
+ endif
+
+#fstab.qcom
+PRODUCT_PACKAGES += fstab.qcom
 
 # Temporary bring-up config -->
 PRODUCT_SUPPORTS_VERITY := false
@@ -164,6 +189,11 @@ TARGET_USES_QCOM_BSP := false
 
 ifeq ($(TARGET_USES_AOSP),true)
 TARGET_DISABLE_DASH := true
+endif
+
+#Enable SecureElement to support  on LAW.UM.2.0
+ifeq ($(TARGET_SUPPORTS_WEARABLES),true)
+PRODUCT_PACKAGES += SecureElement
 endif
 
 # diag-router
@@ -210,8 +240,6 @@ endif
 
 QCOM_BOARD_PLATFORMS += monaco
 
-TARGET_USES_QSSI := true
-
 #Default vendor image configuration
 ENABLE_VENDOR_IMAGE := true
 
@@ -233,9 +261,9 @@ ifeq ($(ENABLE_AB), true)
 PRODUCT_PACKAGES += update_engine \
     update_engine_client \
     update_verifier \
-    bootctrl.monaco \
-    android.hardware.boot@1.0-impl \
-    android.hardware.boot@1.0-service
+    android.hardware.boot@1.1-impl-qti \
+    android.hardware.boot@1.1-impl-qti.recovery \
+    android.hardware.boot@1.1-service
 
 PRODUCT_HOST_PACKAGES += \
     brillo_update_payload
@@ -260,13 +288,6 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
 KERNEL_MODULES_INSTALL := dlkm
 KERNEL_MODULES_OUT := out/target/product/$(PRODUCT_NAME)/$(KERNEL_MODULES_INSTALL)/lib/modules
 
-
-
-#FEATURE_OPENGLES_EXTENSION_PACK support string config file
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml
-
-#
 # system prop for opengles version
 #
 # 196608 is decimal for 0x30000 to report version 3
@@ -317,7 +338,7 @@ ro.crypto.allow_encrypt_override = true
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
-include device/qcom/wlan/monaco/wlan.mk
+include device/qcom/wlan/monaco_go/wlan.mk
 
 ###################################################################################
 # This is the End of target.mk file.
