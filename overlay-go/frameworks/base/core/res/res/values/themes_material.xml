@@ -34,9 +34,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 <resources>
     <style name="Theme.Material">
-        <item name="windowNoTitle">true</item>
         <item name="windowFullscreen">true</item>
-        <item name="windowActionBar">false</item>
     </style>
     <style name="Theme.Material.Light.NoActionBar">
         <item name="windowFullscreen">true</item>
@@ -45,8 +43,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         <item name="windowFullscreen">true</item>
     </style>
     <style name="Theme.Material.Light">
-        <item name="windowNoTitle">true</item>
         <item name="windowFullscreen">true</item>
-        <item name="windowActionBar">false</item>
     </style>
 </resources>
