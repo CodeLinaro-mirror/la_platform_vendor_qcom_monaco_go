@@ -338,6 +338,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 ro.crypto.volume.filenames_mode = "aes-256-cts" \
 ro.crypto.allow_encrypt_override = true
 
+#namespace definition for software omx plugin
+SOONG_CONFIG_NAMESPACES += soft_omx
+SOONG_CONFIG_soft_omx += disable_soft_omx_flac_dec
+SOONG_CONFIG_soft_omx_disable_soft_omx_flac_dec := true
+
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
