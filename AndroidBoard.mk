@@ -17,6 +17,7 @@ ifneq ($(strip $(TARGET_NO_BOOTLOADER)),true)
 
 # Compile
 include bootable/bootloader/edk2/AndroidBoot.mk
+include device/qcom/vendor-common/MergeConfig.mk
 
 $(INSTALLED_BOOTLOADER_MODULE): $(TARGET_EMMC_BOOTLOADER) | $(ACP)
 	$(transform-prebuilt-to-target)
