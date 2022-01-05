@@ -61,6 +61,9 @@ TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 PRODUCT_PROPERTY_OVERRIDES += \
      ro.incremental.enable=yes
 
+# Flag to enable DeepSleep
+TARGET_SUPPORTS_DS := true
+
 # privapp-permissions whitelisting (To Fix CTS :privappPermissionsMustBeEnforced)
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
 
