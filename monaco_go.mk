@@ -367,3 +367,6 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-system
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-system-proprietary-product)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-vendor-proprietary-product.mk)
 ###################################################################################
+
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+ro.vendor.qc_aon_presence = 1
