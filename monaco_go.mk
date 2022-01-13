@@ -285,7 +285,8 @@ DEVICE_MANIFEST_FILE += device/qcom/monaco_go/manifest_ab.xml
 endif
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
-    vendor/qcom/opensource/core-utils/vendor_framework_compatibility_matrix.xml
+    vendor/qcom/opensource/core-utils/vendor_framework_compatibility_matrix.xml \
+    device/qcom/monaco_go/vendor_framework_compatibility_matrix.xml
 
 # Kernel modules install path
 KERNEL_MODULES_INSTALL := dlkm
