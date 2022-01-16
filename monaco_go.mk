@@ -374,4 +374,4 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt-vendor
 ###################################################################################
 
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-ro.vendor.qc_aon_presence = 1
+ro.vendor.qc_aon_presence = 0
