@@ -71,6 +71,9 @@ PRODUCT_COPY_FILES += \
     device/qcom/monaco_go/wearable_core_hardware.xml:system/etc/permissions/wearable_core_hardware.xml
 PRODUCT_CHARACTERISTICS := nosdcard,watch
 
+PRODUCT_COPY_FILES += \
+device/qcom/common/wearable_excluded_core_hardware.xml:system/etc/permissions/wearable_excluded_core_hardware.xml
+
 #####################Wearable flags End############################
 
 PRODUCT_COPY_FILES += \
@@ -334,6 +337,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
 ro.crypto.volume.filenames_mode = "aes-256-cts" \
 ro.crypto.allow_encrypt_override = true
+
+#namespace definition for software omx plugin
+SOONG_CONFIG_NAMESPACES += soft_omx
+SOONG_CONFIG_soft_omx += disable_soft_omx_flac_dec
+SOONG_CONFIG_soft_omx_disable_soft_omx_flac_dec := true
 
 #----------------------------------------------------------------------
 # wlan specific
