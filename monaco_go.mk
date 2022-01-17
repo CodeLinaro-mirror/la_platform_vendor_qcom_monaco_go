@@ -39,7 +39,7 @@ $(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
 
 ####################Wearable flags Start###########################
 BOARD_COMMON_DIR := device/qcom/common
-BOARD_SEPOLICY_DIR := device/qcom/sepolicy
+BOARD_SEPOLICY_DIR := device/qcom/sepolicy_vndr
 BOARD_DLKM_DIR := device/qcom/common/dlkm
 BOARD_DISPLAY_HAL := hardware/qcom/display
 BOARD_BT_DIR := hardware/qcom/bt
