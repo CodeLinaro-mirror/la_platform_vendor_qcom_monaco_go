@@ -193,3 +193,6 @@ config.disable_consumerir=true
 
 #DPI change for Atherton wearables
 ro.sf.lcd_density=160
+
+# Property to control wearable modification
+ro.product.qti.qcom_watch=true
