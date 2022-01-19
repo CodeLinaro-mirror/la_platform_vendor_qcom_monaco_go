@@ -17,8 +17,6 @@ PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 # Disable per_app memcg
 PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
 
-PRODUCT_PACKAGE_OVERLAYS := device/qcom/monaco_go/overlay-go
-
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.2-service-lazy
 
@@ -65,6 +63,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
 
 $(call inherit-product, device/qcom/common/common.mk)
+
+PRODUCT_PACKAGE_OVERLAYS += device/qcom/monaco_go/overlay-go
 
 # Set hardware type to watch
 PRODUCT_COPY_FILES += \
@@ -337,6 +337,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
 ro.crypto.volume.filenames_mode = "aes-256-cts" \
 ro.crypto.allow_encrypt_override = true
+
+#namespace definition for software omx plugin
+SOONG_CONFIG_NAMESPACES += soft_omx
+SOONG_CONFIG_soft_omx += disable_soft_omx_flac_dec
+SOONG_CONFIG_soft_omx_disable_soft_omx_flac_dec := true
 
 #----------------------------------------------------------------------
 # wlan specific

@@ -34,6 +34,5 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 <resources>
     <style name="Theme">
         <item name="windowFullscreen">true</item>
-        <item name="windowActionBar">false</item>
    </style>
 </resources>

@@ -40,6 +40,5 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     </style>
     <style name="Theme.Material.Light">
         <item name="android:windowSwipeToDismiss">false</item>
-        <item name="windowActionBar">false</item>
     </style>
 </resources>
