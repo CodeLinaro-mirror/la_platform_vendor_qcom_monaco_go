@@ -197,8 +197,6 @@ endif
 # TODO: Relocate the system Board.mk files pickup into qssi lunch, once it is up.
 -include vendor/qcom/defs/board-defs/system/*.mk
 -include vendor/qcom/defs/board-defs/vendor/*.mk
--include vendor/qcom/defs/board-defs/legacy/bt-commonsys-intf-legacy-board.mk
--include vendor/qcom/defs/board-defs/legacy/bt-vendor-proprietary-board.mk
 #################################################################################
 
 BUILD_BROKEN_DUP_RULES := true
