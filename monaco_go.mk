@@ -3,6 +3,7 @@
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
 PRODUCT_PROPERTY_OVERRIDES += ro.config.low_ram=true
+PRODUCT_PROPERTY_OVERRIDES += ro.config.ringtone=Ring_Synth_04.ogg
 
 # Enable DM file preopting to reduce first boot time
 PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
@@ -10,12 +11,18 @@ PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := verify
 
 DONT_UNCOMPRESS_PRIV_APPS_DEXS := true
 
+#target specific runtime prop for qspm
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.vendor.qspm.enable=true
+
 # Reduces GC frequency of foreground apps by 50%
 PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 
 # Disable per_app memcg
 PRODUCT_PROPERTY_OVERRIDES += ro.config.per_app_memcg=false
+
+PRODUCT_PACKAGE_OVERLAYS := device/qcom/monaco_go/overlay-go
 
 PRODUCT_PACKAGES += \
     android.hardware.cas@1.2-service-lazy
@@ -59,12 +66,13 @@ TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 PRODUCT_PROPERTY_OVERRIDES += \
      ro.incremental.enable=yes
 
+# Flag to enable DeepSleep
+TARGET_SUPPORTS_DS := true
+
 # privapp-permissions whitelisting (To Fix CTS :privappPermissionsMustBeEnforced)
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
 
 $(call inherit-product, device/qcom/common/common.mk)
-
-PRODUCT_PACKAGE_OVERLAYS += device/qcom/monaco_go/overlay-go
 
 # Set hardware type to watch
 PRODUCT_COPY_FILES += \
@@ -302,7 +310,8 @@ DEVICE_MANIFEST_FILE += device/qcom/monaco_go/manifest_ab.xml
 endif
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
-    vendor/qcom/opensource/core-utils/vendor_framework_compatibility_matrix.xml
+    vendor/qcom/opensource/core-utils/vendor_framework_compatibility_matrix.xml \
+    device/qcom/monaco_go/vendor_framework_compatibility_matrix.xml
 
 # Kernel modules install path
 KERNEL_MODULES_INSTALL := dlkm
@@ -378,3 +387,6 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/*.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/power-vendor-product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/board-defs/legacy/power-vendor-board.mk)
 ###################################################################################
+
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+ro.vendor.qc_aon_presence = 0

@@ -205,6 +205,9 @@ TARGET_USES_64_BIT_BINDER := true
 # Enable QG user space
 PMIC_QG_SUPPORT := true
 
+#flag for qspm compilation
+TARGET_USES_QSPM := true
+
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
