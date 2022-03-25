@@ -108,7 +108,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 BOARD_DYNAMIC_PARTITION_ENABLE ?= true
 
 # Set API Level for R
-SHIPPING_API_LEVEL ?= 30
+SHIPPING_API_LEVEL := 30
 PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
 
 #Suppot to compile recovery without msm headers
