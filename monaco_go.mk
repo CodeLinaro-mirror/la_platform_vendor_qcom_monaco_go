@@ -69,6 +69,14 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Flag to enable DeepSleep
 TARGET_SUPPORTS_DS := true
 
+#Set Soc Property
+PRODUCT_PROPERTY_OVERRIDES += ro.soc.manufacturer=QTI
+PRODUCT_PROPERTY_OVERRIDES += ro.soc.model=SW5100
+
+# Set API_LEVEL
+BOARD_SHIPPING_API_LEVEL := 30
+BOARD_API_LEVEL := 30
+
 # privapp-permissions whitelisting (To Fix CTS :privappPermissionsMustBeEnforced)
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
 
